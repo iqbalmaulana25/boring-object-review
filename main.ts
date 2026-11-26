@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // whole job is doing nothing, forever, without complaint or thanks.
 // The joke lands because every word of it is literally true.
 const entry =
-  "One star. It has held this door open since 2019 and never once been thanked. It has done nothing wrong. It has also done nothing — flawlessly, for seven years.";
+  "One star. It has held this door open since 2019 and never once been thanked. It has done nothing wrong. It has also done nothing — flawlessly, for seven years, without complaint.";
 
 // Gate guard: single line, file content (entry + newline) within 1..200 chars.
 function checkGate(text: string): void {
