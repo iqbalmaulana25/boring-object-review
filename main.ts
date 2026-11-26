@@ -5,7 +5,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const entry =
-  "One star. It has held this door open since 2019 and never once been thanked. It has done nothing wrong. It has also done nothing — and it is very, very good at it.";
+  "One star. It has held this door open since 2019 and never once been thanked. It has done nothing wrong. It has also done nothing — flawlessly, for seven years.";
 
 // Gate guard: single line, file content (entry + newline) within 1..200 chars.
 if (entry.includes("\n") || entry.trim().length === 0 || entry.length + 1 > 200) {
