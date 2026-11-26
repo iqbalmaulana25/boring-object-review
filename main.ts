@@ -4,13 +4,22 @@
 // Gate: UTF-8 text of 1..200 characters, not only whitespace.
 import { mkdirSync, writeFileSync } from "node:fs";
 
+// The review: a doorstop is the dullest everyday object we own, and its
+// whole job is doing nothing, forever, without complaint or thanks.
+// The joke lands because every word of it is literally true.
 const entry =
   "One star. It has held this door open since 2019 and never once been thanked. It has done nothing wrong. It has also done nothing — flawlessly, for seven years.";
 
 // Gate guard: single line, file content (entry + newline) within 1..200 chars.
-if (entry.includes("\n") || entry.trim().length === 0 || entry.length + 1 > 200) {
-  throw new Error(`entry breaks the gate: ${entry.length} characters`);
+function checkGate(text: string): void {
+  if (text.includes("\n")) throw new Error("entry must be a single line");
+  if (text.trim().length === 0) throw new Error("entry must not be blank");
+  if (text.length + 1 > 200) {
+    throw new Error(`entry breaks the gate: ${text.length} characters`);
+  }
 }
+
+checkGate(entry);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
